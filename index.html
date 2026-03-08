@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BABOK v3: Advanced Financial & Central Banking Edition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body { font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f8fafc; color: #1e293b; }
+        .chunk-highlight { background-color: #fef08a; border-radius: 4px; padding: 2px 4px; transition: background-color 0.3s; }
+        .sidebar-active { background-color: #1e3a8a; color: white; border-left: 4px solid #fbbf24; }
+        .sidebar-inactive { color: #64748b; }
+        .sidebar-inactive:hover { background-color: #e2e8f0; color: #1e293b; }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* Interactive Elements */
+        .interactive-node { cursor: pointer; transition: all 0.3s ease; }
+        .interactive-node:hover { transform: translateY(-2px); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
+        .hex-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+        .hex-item { 
+            width: 110px; height: 110px; background-color: #1e3a8a; color: white; 
+            display: flex; align-items: center; justify-content: center; text-align: center;
+            border-radius: 50%; padding: 1rem; cursor: pointer; transition: transform 0.2s, background-color 0.2s;
+            font-weight: bold; font-size: 0.85rem; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        .hex-item:hover, .hex-item.active { transform: scale(1.1); background-color: #fbbf24; color: #1e3a8a; }
+        .trace-row:hover td { background-color: #eff6ff; }
+        .power-grid-container { background: linear-gradient(to top right, #f8fafc, #e2e8f0); position: relative; }
+        .grid-axis { position: absolute; background-color: #94a3b8; }
+    </style>
+</head>
+<body class="flex h-screen overflow-hidden">
+
+    <!-- Sidebar -->
+    <aside class="w-80 bg-white shadow-xl flex flex-col z-20 h-full shrink-0">
+        <div class="p-6 bg-blue-900 text-white">
+            <h1 class="text-2xl font-bold tracking-tight">BABOK v3 Masterclass</h1>
+            <p class="text-sm text-blue-200 mt-2">Advanced Central Banking Edition</p>
+        </div>
+        <nav class="flex-1 overflow-y-auto py-4" id="sidebar-nav">
+            <!-- Navigation items injected via JS -->
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col h-full relative overflow-hidden bg-slate-50">
+        
+        <!-- Top Control Bar (TTS) -->
+        <header class="h-20 bg-white shadow-sm flex items-center justify-between px-8 z-10 shrink-0 border-b border-slate-200">
+            <h2 id="chapter-title" class="text-2xl font-bold text-slate-800 truncate pr-4">Chapter Title</h2>
+            
+            <div class="flex items-center space-x-4 bg-slate-100 p-2 rounded-lg border border-slate-200 shadow-inner shrink-0">
+                <span class="text-sm font-semibold text-slate-600 mr-2 flex items-center">
+                    <i id="tts-loading" class="fas fa-spinner fa-spin hidden text-blue-600 mr-2"></i>
+                    <i id="tts-icon" class="fas fa-volume-up mr-2"></i>Audio Lesson
+                </span>
+                <span id="tts-error" class="text-sm text-red-500 hidden mr-2 font-medium"></span>
+                
+                <button id="btn-play" class="w-10 h-10 rounded-full bg-blue-600 text-white hover:bg-blue-700 focus:outline-none flex items-center justify-center transition-colors shadow-sm" title="Play">
+                    <i class="fas fa-play"></i>
+                </button>
+                <button id="btn-pause" class="w-10 h-10 rounded-full bg-amber-500 text-white hover:bg-amber-600 focus:outline-none flex items-center justify-center transition-colors hidden shadow-sm" title="Pause">
+                    <i class="fas fa-pause"></i>
+                </button>
+                <button id="btn-stop" class="w-10 h-10 rounded-full bg-slate-400 text-white hover:bg-slate-500 focus:outline-none flex items-center justify-center transition-colors shadow-sm" title="Stop">
+                    <i class="fas fa-stop"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Scrollable Content Area -->
+        <div class="flex-1 overflow-y-auto p-8 scroll-smooth" id="main-scroll-area">
+            <div class="max-w-5xl mx-auto space-y-10 pb-24">
+                
+                <!-- Text Content -->
+                <section class="bg-white p-8 rounded-xl shadow-sm border border-slate-200">
+                    <h3 class="text-xl font-bold text-blue-900 mb-6 border-b pb-2"><i class="fas fa-book-reader mr-2"></i>In-Depth Overview</h3>
+                    <div id="chapter-content" class="text-lg leading-relaxed text-slate-700 space-y-6">
+                        <!-- Content injected via JS -->
+                    </div>
+                </section>
+
+                <!-- Interactive Visual / Simulation -->
+                <section class="bg-white p-8 rounded-xl shadow-sm border border-slate-200">
+                    <h3 class="text-xl font-bold text-blue-900 mb-6 border-b pb-2"><i class="fas fa-laptop-code mr-2"></i>Interactive Visuals & Simulations</h3>
+                    <div id="visual-container" class="min-h-[400px] flex flex-col items-center justify-center bg-slate-50 p-6 rounded-lg border border-slate-100">
+                        <!-- Visuals injected via JS -->
+                    </div>
+                </section>
+
+                <!-- Knowledge Check -->
+                <section class="bg-slate-100 p-8 rounded-xl shadow-inner border border-slate-200">
+                    <h3 class="text-xl font-bold text-blue-900 mb-6"><i class="fas fa-clipboard-check mr-2"></i>Knowledge Check</h3>
+                    <div id="quiz-container" class="space-y-8">
+                        <!-- Quiz injected via JS -->
+                    </div>
+                    <button id="btn-submit-quiz" class="mt-8 px-8 py-3 bg-blue-900 text-white font-semibold rounded-lg hover:bg-blue-800 transition-colors shadow-md w-full md:w-auto">
+                        Check Answers
+                    </button>
+                    <div id="quiz-results" class="mt-6 hidden p-6 rounded-lg shadow-sm"></div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // --- DATA DEFINITION ---
+        const babokData = [
+            {
+                id: 1,
+                title: "1. Introduction to Business Analysis",
+                chunks: [
+                    "<strong>Business analysis</strong> is the practice of finding <strong>business needs</strong> and choosing <strong>solutions</strong> to solve problems.",
+                    "In a <strong>central bank</strong>, <strong>solutions</strong> are often big policy changes, new <strong>risk management</strong> rules, or updates to systems like the <strong>BDL-RTGS</strong>.",
+                    "With your <strong>CFA</strong> background, you already evaluate <strong>value</strong> using <strong>discounted cash flows</strong> or <strong>portfolio optimization</strong>.",
+                    "The <strong>BABOK framework</strong> adds to your skills. It gives you a clear method to apply these <strong>financial strategies</strong> across different departments.",
+                    "It teaches you how to manage competing <strong>stakeholders</strong>. For example, balancing <strong>commercial banks</strong> that need cash with a <strong>central bank</strong> that wants stricter <strong>reserve requirements</strong>.",
+                    "By learning this, you do more than analyze <strong>macroeconomic data</strong>. You help build the <strong>organizational changes</strong> needed for <strong>financial stability</strong>."
+                ],
+                visualType: "intro-flow",
+                questions: [
+                    { q: "What is the primary purpose of business analysis according to the BABOK Guide?", options: ["A) To write software code for banking applications.", "B) To enable change by defining needs and recommending solutions that deliver value.", "C) To manage the daily operations of a commercial bank.", "D) To exclusively audit financial statements."], correct: 1, explanation: "Business analysis focuses on enabling strategic and operational change by identifying what the business needs and determining the best solution to provide value." },
+                    { q: "In a central banking context, which of the following is an example of a 'Solution'?", options: ["A) The inflation rate exceeding target levels.", "B) The need to improve anti-money laundering (AML) compliance.", "C) A new automated foreign exchange intervention platform.", "D) The commercial banks operating in the country."], correct: 2, explanation: "A solution is a specific way of satisfying one or more needs in a context. An automated platform addresses the need for market intervention." },
+                    { q: "Who is considered a 'Stakeholder' in business analysis?", options: ["A) Only the project sponsor.", "B) Only the IT development team.", "C) Anyone who has a relationship to the change, the need, or the solution.", "D) Only external regulators."], correct: 2, explanation: "Stakeholders are any individuals or groups affected by or who can affect the change, such as economists, commercial banks, and ministry officials." },
+                    { q: "How does business analysis relate to your CFA background?", options: ["A) It replaces the need for financial valuation.", "B) It provides a structured framework to implement the strategic financial recommendations you develop.", "C) It is only applicable to marketing departments.", "D) It focuses solely on human resources management."], correct: 1, explanation: "Your CFA background allows you to identify financial strategies; business analysis provides the framework to execute and implement those strategies across the enterprise." }
+                ]
+            },
+            {
+                id: 2,
+                title: "2. Business Analysis Key Concepts (BACCM)",
+                chunks: [
+                    "The <strong>Business Analysis Core Concept Model (BACCM)</strong> gives us six key words to use: <strong>Change</strong>, <strong>Need</strong>, <strong>Solution</strong>, <strong>Stakeholder</strong>, <strong>Value</strong>, and <strong>Context</strong>.",
+                    "Imagine the central bank faces a <strong>liquidity deficit</strong>. The <strong>Need</strong> is to add cash while keeping the <strong>exchange rate</strong> stable.",
+                    "The <strong>Change</strong> is creating a new <strong>short-term lending facility</strong> for commercial banks.",
+                    "The <strong>Context</strong> is the difficult <strong>macroeconomic environment</strong> in Lebanon. This includes <strong>sovereign debt yields</strong> and <strong>inflation</strong>.",
+                    "The <strong>Stakeholders</strong> are the people involved, like internal <strong>risk committees</strong> and external <strong>bank executives</strong>.",
+                    "The <strong>Solution</strong> is how we build the lending facility. The <strong>Value</strong> is how it makes the <strong>banking sector</strong> more stable.",
+                    "These concepts are connected. If the <strong>Context</strong> changes, it can completely change the <strong>Value</strong> of the <strong>Solution</strong>."
+                ],
+                visualType: "baccm-interactive",
+                questions: [
+                    { q: "Which core concept describes the act of transformation in response to a need?", options: ["A) Value", "B) Context", "C) Change", "D) Stakeholder"], correct: 2, explanation: "Change is the act of transformation in response to a need." },
+                    { q: "If the central bank aims to reduce systemic risk, 'reducing systemic risk' is best described as the:", options: ["A) Solution", "B) Context", "C) Need", "D) Stakeholder"], correct: 2, explanation: "The Need is the problem or opportunity to be addressed. Reducing systemic risk is the fundamental goal or need." },
+                    { q: "What role does 'Context' play in the BACCM?", options: ["A) It is the specific software tool used.", "B) It is the circumstances that influence, are influenced by, and provide understanding of the change.", "C) It is the monetary value of the project.", "D) It is the specific individual signing off on the project."], correct: 1, explanation: "Context encompasses the environment—such as the regulatory landscape or economic climate in Lebanon—that affects the change." },
+                    { q: "How is 'Value' defined in business analysis?", options: ["A) Strictly the Net Present Value (NPV) of cash flows.", "B) The worth, importance, or usefulness of something to a stakeholder within a context.", "C) The total cost of the solution.", "D) The duration of the project implementation."], correct: 1, explanation: "While NPV is a financial measure of value, in BA, value is broadly defined as worth or usefulness, which could be quantitative (financial) or qualitative (stability, compliance)." }
+                ]
+            },
+            {
+                id: 3,
+                title: "3. BA Planning & Monitoring",
+                chunks: [
+                    "<strong>Business Analysis Planning and Monitoring</strong> is like drawing a blueprint. Before you write a policy, you must plan how to do the analysis.",
+                    "First, you define the <strong>BA approach</strong>. Will a new <strong>capital adequacy</strong> rule be planned step-by-step (<strong>predictive</strong>) or flexible (<strong>adaptive</strong>)?",
+                    "You must plan <strong>Stakeholder Engagement</strong>. You need to know the power of <strong>Ministry of Finance</strong> officials compared to <strong>bank compliance officers</strong>.",
+                    "<strong>Governance</strong> is very important. You must decide who has the power to approve <strong>risk thresholds</strong> and how to manage changes to rules.",
+                    "<strong>Information Management</strong> decides how to safely store and protect sensitive <strong>financial intelligence</strong>.",
+                    "<strong>Monitoring</strong> checks your progress. It uses <strong>performance metrics</strong> to keep your work on schedule."
+                ],
+                visualType: "power-interest-grid",
+                questions: [
+                    { q: "What is the primary output of planning stakeholder engagement?", options: ["A) The final software code.", "B) A comprehensive list of all citizens.", "C) An approach for establishing and maintaining effective working relationships with the stakeholders.", "D) The project budget."], correct: 2, explanation: "Stakeholder engagement planning ensures you know who to consult, when, and how, which is critical when dealing with ministries and commercial banks." },
+                    { q: "Why is a Governance Approach critical when implementing central bank policies?", options: ["A) To ensure decisions are made properly and consistently, and that authority is clearly defined.", "B) To bypass regulatory requirements.", "C) To ensure the IT team can work without business input.", "D) To maximize short-term profits."], correct: 0, explanation: "Governance defines the decision-making process, ensuring that critical economic policies have the correct oversight and approval." },
+                    { q: "Which activity ensures that business analysis information is stored, accessed, and integrated effectively?", options: ["A) Plan Business Analysis Governance.", "B) Plan Business Analysis Information Management.", "C) Identify Stakeholders.", "D) Assess Solution Limitations."], correct: 1, explanation: "Information Management planning dictates how requirements and policies are documented and traced, ensuring transparency and auditability." },
+                    { q: "What is the purpose of tracking business analysis performance?", options: ["A) To penalize team members.", "B) To evaluate how well the business analysis work is being executed and identify improvements.", "C) To calculate the inflation rate.", "D) To market the central bank's services."], correct: 1, explanation: "Performance tracking helps optimize the analytical process, ensuring policies are drafted efficiently and effectively." }
+                ]
+            },
+            {
+                id: 4,
+                title: "4. Elicitation & Collaboration",
+                chunks: [
+                    "<strong>Elicitation and Collaboration</strong> is more than just gathering information. It is an active investigation, like <strong>due diligence</strong>.",
+                    "When making rules to monitor <strong>FX reserves</strong>, <strong>stakeholders</strong> rarely give you a simple list of their needs.",
+                    "You must use <strong>Document Analysis</strong> to study old central bank rules and <strong>Basel III accords</strong>.",
+                    "You will conduct <strong>Interviews</strong> with the Governor to learn the <strong>strategic goals</strong>. You will also hold <strong>Workshops</strong> with treasury staff to understand their daily problems.",
+                    "You must always <strong>confirm</strong> your results. A mistake in understanding <strong>counterparty credit risk</strong> could cause huge losses.",
+                    "Continuous <strong>collaboration</strong> builds trust. It ensures everyone agrees on the <strong>Solution</strong> even when the economy changes."
+                ],
+                visualType: "elicitation-simulator",
+                questions: [
+                    { q: "Why is 'elicitation' preferred over 'gathering' requirements?", options: ["A) Requirements are always explicitly known and just need to be collected.", "B) Requirements often need to be discovered, uncovered, or synthesized through active investigation.", "C) Elicitation is a faster process.", "D) Elicitation does not involve stakeholders."], correct: 1, explanation: "Elicitation implies actively drawing out information that stakeholders may not easily articulate, similar to investigating underlying financial risks." },
+                    { q: "When analyzing the impact of a new liquidity regulation, which elicitation technique involves studying existing regulatory documentation?", options: ["A) Brainstorming.", "B) Observation.", "C) Document Analysis.", "D) Prototyping."], correct: 2, explanation: "Document Analysis involves reviewing existing materials (like current regulations or financial reports) to extract relevant business information." },
+                    { q: "What is the primary purpose of 'Confirm Elicitation Results'?", options: ["A) To approve the final budget.", "B) To check the information gathered for accuracy and consistency with stakeholders.", "C) To fire non-compliant stakeholders.", "D) To begin writing software code."], correct: 1, explanation: "Confirming results ensures that the analyst's understanding matches the stakeholders' actual needs, preventing costly errors later." },
+                    { q: "How does continuous collaboration benefit a central banking initiative?", options: ["A) It slows down the process intentionally.", "B) It ensures decisions are made in isolation.", "C) It maintains stakeholder engagement and ensures requirements evolve in alignment with macroeconomic goals.", "D) It eliminates the need for written documentation."], correct: 2, explanation: "Ongoing collaboration keeps all parties aligned, especially critical when implementing wide-reaching financial regulations." }
+                ]
+            },
+            {
+                id: 5,
+                title: "5. Requirements Life Cycle Management",
+                chunks: [
+                    "<strong>Requirements Life Cycle Management</strong> keeps big financial policies connected to small system details, from start to finish.",
+                    "The main idea is <strong>Traceability</strong>. If a new <strong>Anti-Money Laundering (AML)</strong> law passes, you must trace that law down to the specific data fields that flag bad transfers.",
+                    "<strong>Traceability</strong> proves you follow the rules. It lets an <strong>auditor</strong> see exactly why a software rule was made.",
+                    "You must also <strong>prioritize</strong> requirements. Using your <strong>CFA</strong> skills, you prioritize the rules that lower <strong>systemic risks</strong> the most.",
+                    "Finally, it manages changes. If the <strong>IMF</strong> gives new guidelines, you must assess the <strong>impact</strong> on your project before you approve the change."
+                ],
+                visualType: "traceability-matrix",
+                questions: [
+                    { q: "What is the primary goal of Requirements Traceability?", options: ["A) To ensure the project finishes early.", "B) To link requirements to their origin and trace them to the solutions that satisfy them.", "C) To calculate the ROI of the project.", "D) To manage the HR lifecycle of the analysts."], correct: 1, explanation: "Traceability ensures every low-level system feature can be linked back to a high-level business need or regulatory mandate." },
+                    { q: "When managing changes to a requirement (e.g., a new sanction law), what is the first step?", options: ["A) Implement the change immediately.", "B) Ignore the change if the project is halfway done.", "C) Assess the impact of the proposed change on the project and existing requirements.", "D) Cancel the project."], correct: 2, explanation: "Before approving a change, a business analyst must evaluate how it impacts the current scope, timeline, and risks." },
+                    { q: "On what basis should requirements typically be prioritized in a central banking context?", options: ["A) Alphabetical order.", "B) The IT department's preference.", "C) Value, risk, compliance mandates, and strategic alignment.", "D) The easiest tasks first."], correct: 2, explanation: "Prioritization must be driven by business value, mitigating systemic risk, and adhering to strict regulatory compliance." },
+                    { q: "What does maintaining requirements ensure?", options: ["A) That requirements remain accurate and consistent throughout and after the change.", "B) That requirements are deleted after the project.", "C) That stakeholders never change their minds.", "D) That code is bug-free."], correct: 0, explanation: "Maintained requirements can be reused in future projects (e.g., an AML rule defined today can be reused when building a future auditing system)." }
+                ]
+            },
+            {
+                id: 6,
+                title: "6. Strategy Analysis",
+                chunks: [
+                    "<strong>Strategy Analysis</strong> is where economic ideas become real actions. It involves defining the <strong>Current State</strong>, the <strong>Future State</strong>, and checking the <strong>risks</strong>.",
+                    "Imagine moving from physical cash to a <strong>Central Bank Digital Currency (CBDC)</strong>.",
+                    "To define the <strong>Current State</strong>, you analyze the <strong>M1 money supply</strong> and the current banking systems.",
+                    "The <strong>Future State</strong> is your goal: better <strong>traceability</strong>, lower printing costs, and better <strong>monetary policy</strong>.",
+                    "A <strong>Gap Analysis</strong> finds what is missing between the <strong>Current State</strong> and the <strong>Future State</strong>.",
+                    "You must do a deep <strong>Risk Assessment</strong>. What is the risk of a digital <strong>bank run</strong>? You must plan how to lower these <strong>risks</strong>."
+                ],
+                visualType: "strategy-simulator",
+                questions: [
+                    { q: "What are the key components of defining the Current State?", options: ["A) Predicting future interest rates.", "B) Understanding the enterprise's current business needs, capabilities, and environment.", "C) Writing the final user manual.", "D) Evaluating the performance of a 10-year-old system."], correct: 1, explanation: "Current State analysis establishes the baseline by understanding how the organization currently operates and what problems exist." },
+                    { q: "What is a 'Gap Analysis'?", options: ["A) Measuring the physical distance between bank branches.", "B) Identifying the difference between the current state and the desired future state.", "C) Calculating the yield gap on sovereign bonds.", "D) Finding missing code in software."], correct: 1, explanation: "Gap analysis identifies what capabilities, processes, or systems need to change to move from the current situation to the future vision." },
+                    { q: "In Strategy Analysis, how is 'Risk' typically handled?", options: ["A) Risks are ignored to maintain stakeholder confidence.", "B) Risks are identified, analyzed for impact and likelihood, and mitigation strategies are proposed.", "C) Only financial risks are considered; operational risks are ignored.", "D) Risks are transferred to the IT department."], correct: 1, explanation: "Risk assessment in Strategy Analysis involves a comprehensive view of all potential negative impacts on the strategic goals and planning how to handle them." },
+                    { q: "When defining the Future State, what must be aligned with the proposed changes?", options: ["A) The strategic goals and objectives of the enterprise.", "B) The individual preferences of the software vendor.", "C) Historical stock prices.", "D) Competitors' marketing campaigns."], correct: 0, explanation: "The future state must directly support the broader strategic objectives, such as a central bank's mandate for price stability and economic growth." }
+                ]
+            },
+            {
+                id: 7,
+                title: "7. Requirements Analysis & Design Definition",
+                chunks: [
+                    "<strong>Requirements Analysis and Design Definition</strong> takes the information you gathered and turns it into clear <strong>designs</strong>.",
+                    "It turns high-level economic policies into clear <strong>business rules</strong> and <strong>data models</strong>.",
+                    "For example, to monitor <strong>FX exposure limits</strong>, you create a <strong>Data Flow</strong>. This shows how data moves from banks to the central system.",
+                    "You define <strong>Business Rules</strong>. For example: 'If a bank's open position is over 5% of <strong>Tier 1 capital</strong>, send an alert.'",
+                    "During <strong>Design Definition</strong>, you look at different choices. Do you build a new system, or buy <strong>Commercial Off-The-Shelf (COTS)</strong> software?",
+                    "By clearly writing and drawing these details, you ensure the technical team builds exactly what the <strong>financial mandate</strong> requires."
+                ],
+                visualType: "data-flow-interactive",
+                questions: [
+                    { q: "What is the purpose of 'Modeling' requirements?", options: ["A) To create 3D physical models of bank branches.", "B) To use visual diagrams (like data flows or state matrices) to simplify and communicate complex information.", "C) To make the documentation longer.", "D) To hide information from stakeholders."], correct: 1, explanation: "Models (visual representations) help abstract complex logic, making it easier for both business and technical stakeholders to understand." },
+                    { q: "What is the difference between a Requirement and a Design?", options: ["A) Requirements focus on 'what' is needed; designs focus on 'how' the solution will fulfill the need.", "B) Requirements are only for IT; designs are for business.", "C) There is no difference.", "D) Requirements are visual; designs are text-based."], correct: 0, explanation: "A requirement might be 'Monitor FX reserves in real-time.' A design might be 'A dashboard utilizing a specific API to pull market data every 5 seconds.'" },
+                    { q: "Why do analysts define multiple design options?", options: ["A) To confuse the decision-makers.", "B) Because the first option is always wrong.", "C) To compare different approaches (e.g., build vs. buy) to see which offers the best value and risk profile.", "D) To prolong the project timeline."], correct: 2, explanation: "Defining multiple options allows stakeholders to make an informed decision based on trade-offs between cost, time, and functionality." },
+                    { q: "Which of the following is an example of a 'Business Rule'?", options: ["A) The system background must be blue.", "B) A commercial bank must maintain a minimum capital adequacy ratio of 8%.", "C) The database must use SQL.", "D) The project must be done by Q3."], correct: 1, explanation: "A business rule is a specific, actionable, testable directive that is under the control of the business and supports a business policy." }
+                ]
+            },
+            {
+                id: 8,
+                title: "8. Solution Evaluation",
+                chunks: [
+                    "<strong>Solution Evaluation</strong> measures the final value. It checks if the new system actually solved the <strong>macroeconomic</strong> problem.",
+                    "Imagine the central bank launched a new system to monitor <strong>capital controls</strong> and stop <strong>capital flight</strong>.",
+                    "You must check the <strong>performance metrics</strong>. Is the system finding bad transfers, or is it making too many mistakes (<strong>false positives</strong>)?",
+                    "If the results are bad, find the cause. Is it a <strong>Solution Limitation</strong> (a bad software algorithm) or an <strong>Enterprise Limitation</strong> (bank staff need more training)?",
+                    "Based on this, you recommend actions. You might change the <strong>algorithm's thresholds</strong>, train staff, or completely retire the system to protect the <strong>financial ecosystem</strong>."
+                ],
+                visualType: "evaluation-optimization",
+                questions: [
+                    { q: "When does Solution Evaluation typically occur?", options: ["A) Only before the project starts.", "B) Only during the software coding phase.", "C) It can occur on an existing solution, a prototype, or a fully implemented solution in production.", "D) Only when the project fails."], correct: 2, explanation: "Solution evaluation can be applied to any solution in use to measure its performance, whether it's an old legacy system or a newly deployed pilot." },
+                    { q: "If a new reporting system is functioning technically perfectly, but bank staff refuse to use it, what kind of limitation is this?", options: ["A) A Solution Limitation.", "B) An Enterprise Limitation.", "C) A Network Limitation.", "D) A Vendor Limitation."], correct: 1, explanation: "Enterprise limitations are factors outside the technical solution—such as culture, training, or process—that prevent the realization of value." },
+                    { q: "What action might an analyst recommend to increase solution value?", options: ["A) Ignore the metrics.", "B) Decommission the system, implement organizational change management, or enhance the software.", "C) Change the original business need retroactively.", "D) Hide the performance data."], correct: 1, explanation: "Recommendations aim to bridge the gap between expected and actual value, which could involve technical fixes, process changes, or retiring a bad system." },
+                    { q: "Why is analyzing performance metrics crucial in Solution Evaluation?", options: ["A) To provide objective data on how well the solution is meeting its goals (e.g., processing speed, error rates).", "B) To calculate employee payroll.", "C) To determine the stock price of the vendor.", "D) To estimate the initial project budget."], correct: 0, explanation: "Metrics provide the quantitative basis for evaluating whether the solution is delivering the intended value." }
+                ]
+            },
+            {
+                id: 9,
+                title: "9. Underlying Competencies",
+                chunks: [
+                    "<strong>Underlying Competencies</strong> are the personal skills and knowledge you need to do a great job.",
+                    "With your Master's degree and <strong>CFA</strong>, your <strong>Business Acumen</strong> and <strong>Industry Knowledge</strong> are already very strong.",
+                    "A key skill is <strong>Systems Thinking</strong>. This is understanding how one small change (like the <strong>interbank rate</strong>) affects <strong>inflation</strong> and <strong>currency stability</strong> at the same time.",
+                    "<strong>Interaction Skills</strong> are also important. You must use <strong>negotiation</strong> to help the government, the central bank, and private banks agree.",
+                    "<strong>Analytical Thinking and Problem Solving</strong> helps you take a chaotic <strong>economic crisis</strong> and break it down into clear, logical steps."
+                ],
+                visualType: "competency-radar-animated",
+                questions: [
+                    { q: "Which competency involves understanding how people, processes, and technology interact within a whole organization?", options: ["A) Graphic Design.", "B) Systems Thinking.", "C) Database Administration.", "D) Typing Speed."], correct: 1, explanation: "Systems thinking is the ability to view the enterprise holistically, understanding how a change in one area affects others." },
+                    { q: "Why is 'Business Acumen' critical for a business analyst?", options: ["A) It allows them to program in multiple languages.", "B) It helps them understand fundamental business principles, market forces, and industry standards.", "C) It is only required for the CEO.", "D) It ensures they can fix hardware issues."], correct: 1, explanation: "Business acumen (like your financial expertise) ensures the analyst understands the context and can propose solutions that make economic sense." },
+                    { q: "Which skill is most essential when stakeholders have conflicting needs?", options: ["A) Programming.", "B) Negotiation and Conflict Resolution.", "C) Data Mining.", "D) Document Analysis."], correct: 1, explanation: "Interaction skills, specifically negotiation, are required to find a consensus or a compromise among stakeholders with different priorities." },
+                    { q: "How does 'Analytical Thinking' support business analysis?", options: ["A) By rapidly jumping to the first available solution.", "B) By breaking down complex problems into their constituent parts to understand root causes.", "C) By writing creative fiction.", "D) By avoiding difficult questions."], correct: 1, explanation: "Analytical thinking allows the analyst to decompose large, complex financial problems into manageable elements for analysis." }
+                ]
+            },
+            {
+                id: 10,
+                title: "10. Techniques",
+                chunks: [
+                    "The BABOK Guide has 50 <strong>Techniques</strong>. For a central bank professional, these techniques add strong math and logic to your policies.",
+                    "<strong>Financial Analysis</strong> is very important. You use tools like <strong>Discounted Cash Flow (DCF)</strong> and <strong>Cost-Benefit Analysis</strong> to prove an investment is worth the money.",
+                    "<strong>Data Mining</strong> and <strong>Business Rules Analysis</strong> help you review millions of daily transactions. This ensures banks comply with <strong>Basel capital requirements</strong>.",
+                    "<strong>Risk Analysis and Management</strong> lets you build models (like <strong>Monte Carlo simulations</strong>). These measure how economic shocks will impact the central bank.",
+                    "<strong>Decision Modeling</strong> uses visual maps for complex policy choices. It helps you choose the best path when the economy is uncertain."
+                ],
+                visualType: "techniques-decision-tree",
+                questions: [
+                    { q: "Which technique evaluates the expected financial return of a proposed solution?", options: ["A) Mind Mapping.", "B) Financial Analysis.", "C) Prototyping.", "D) Glossary compilation."], correct: 1, explanation: "Financial Analysis includes tools like ROI, Discounted Cash Flows, and Cost-Benefit analysis to assess financial viability." },
+                    { q: "What is the primary use of the 'Data Mining' technique?", options: ["A) To dig physical tunnels under the bank.", "B) To examine large databases to generate new information and find hidden patterns.", "C) To write project charters.", "D) To interview stakeholders."], correct: 1, explanation: "Data mining uses statistical algorithms to discover patterns in large datasets, useful for fraud detection or economic forecasting." },
+                    { q: "When would an analyst use a 'Decision Tree'?", options: ["A) To map out complex logic and expected values of different choices under uncertainty.", "B) To show the organizational hierarchy.", "C) To design the user interface.", "D) To schedule meetings."], correct: 0, explanation: "Decision trees help visually map out choices, probabilities, and outcomes, highly useful in risk management and strategic analysis." },
+                    { q: "What is a 'SWOT Analysis' used for?", options: ["A) Testing software for bugs.", "B) Evaluating the Strengths, Weaknesses, Opportunities, and Threats of an organization or initiative.", "C) Designing database schemas.", "D) Calculating employee bonuses."], correct: 1, explanation: "SWOT is a foundational strategic planning technique used to assess internal capabilities and external market conditions." }
+                ]
+            },
+            {
+                id: 11,
+                title: "11. Perspectives",
+                chunks: [
+                    "<strong>Perspectives</strong> show how you can change your business analysis approach depending on the situation.",
+                    "In the central bank, the <strong>Business Intelligence (BI)</strong> perspective is key. It involves building <strong>dashboards</strong> that turn raw <strong>macroeconomic data</strong> into clear insights.",
+                    "The <strong>Business Architecture</strong> perspective maps the entire central bank. It ensures that IT updates truly help maintain <strong>monetary stability</strong>.",
+                    "The <strong>Agile</strong> perspective is useful for fast regulatory changes. It focuses on small, quick steps so the bank can adapt to <strong>currency fluctuations</strong> fast.",
+                    "By learning these <strong>Perspectives</strong>, you ensure your analysis perfectly matches the needs of the <strong>financial initiative</strong>."
+                ],
+                visualType: "bi-dashboard-sim",
+                questions: [
+                    { q: "Which perspective focuses on the transformation of data into actionable information for decision-making?", options: ["A) Agile.", "B) Information Technology.", "C) Business Intelligence.", "D) Business Process Management."], correct: 2, explanation: "Business Intelligence (BI) focuses on data architecture, analytics, and reporting to support strategic decision-making." },
+                    { q: "What is the primary focus of the 'Business Architecture' perspective?", options: ["A) Writing software code faster.", "B) Modeling the enterprise to show how strategic concerns align with capabilities and organizational structure.", "C) Designing the physical layout of the bank's offices.", "D) Managing daily IT helpdesk tickets."], correct: 1, explanation: "Business Architecture provides a blueprint of the enterprise, ensuring all components (people, process, technology) align with the strategic goals." },
+                    { q: "How does the 'Agile' perspective influence business analysis?", options: ["A) It requires all requirements to be fully detailed upfront.", "B) It emphasizes continuous delivery, flexibility, and iterative refinement of requirements.", "C) It strictly prohibits changing requirements.", "D) It requires analysis to be done entirely by the developers."], correct: 1, explanation: "Agile BA focuses on adapting to change quickly and delivering value in small, incremental iterations." },
+                    { q: "Which perspective focuses on optimizing how work is performed across the organization to deliver value?", options: ["A) Business Process Management (BPM).", "B) Business Intelligence.", "C) Agile.", "D) Financial Analysis."], correct: 0, explanation: "BPM focuses on understanding, modeling, and improving the end-to-end workflows and processes within an organization." }
+                ]
+            }
+        ];
+
+        // --- STATE MANAGEMENT ---
+        let currentChapterIndex = 0;
+        let selectedAnswers = {}; 
+
+        // Gemini TTS State
+        const apiKey = ""; 
+        let currentAudio = null;
+        let isPlaying = false;
+        let isPaused = false;
+        let currentChunkIndex = 0;
+
+        // --- DOM ELEMENTS ---
+        const sidebarNav = document.getElementById('sidebar-nav');
+        const chapterTitle = document.getElementById('chapter-title');
+        const chapterContent = document.getElementById('chapter-content');
+        const visualContainer = document.getElementById('visual-container');
+        const quizContainer = document.getElementById('quiz-container');
+        const quizResults = document.getElementById('quiz-results');
+        const btnPlay = document.getElementById('btn-play');
+        const btnPause = document.getElementById('btn-pause');
+        const btnStop = document.getElementById('btn-stop');
+        const btnSubmitQuiz = document.getElementById('btn-submit-quiz');
+        const mainScrollArea = document.getElementById('main-scroll-area');
+
+        // --- INITIALIZATION ---
+        function init() {
+            renderSidebar();
+            loadChapter(0);
+            setupEventListeners();
+        }
+
+        function renderSidebar() {
+            sidebarNav.innerHTML = '';
+            babokData.forEach((chapter, index) => {
+                const btn = document.createElement('button');
+                btn.className = `w-full text-left px-6 py-4 font-medium text-sm transition-colors border-b border-slate-200/50 ${index === currentChapterIndex ? 'sidebar-active shadow-md' : 'sidebar-inactive'}`;
+                btn.innerHTML = `<i class="fas fa-book-open w-6"></i> ${chapter.title.split('.')[0]}. ${chapter.title.split('. ')[1]}`;
+                btn.onclick = () => loadChapter(index);
+                sidebarNav.appendChild(btn);
+            });
+        }
+
+        function loadChapter(index) {
+            stopTTS();
+            currentChapterIndex = index;
+            const chapter = babokData[index];
+            selectedAnswers = {}; 
+
+            const errorMsg = document.getElementById('tts-error');
+            if (errorMsg) errorMsg.classList.add('hidden');
+
+            renderSidebar();
+            chapterTitle.textContent = chapter.title;
+            
+            chapterContent.innerHTML = chapter.chunks.map((chunk, i) => 
+                `<p class="mb-5"><span id="chunk-${i}" class="transition-colors duration-300 rounded p-1 inline-block">${chunk}</span></p>`
+            ).join('');
+
+            // Cleanup old charts before rendering new ones to prevent memory leaks/glitches
+            destroyAllCharts();
+            renderVisual(chapter.visualType);
+
+            renderQuiz(chapter.questions);
+            quizResults.classList.add('hidden');
+            quizResults.innerHTML = '';
+            btnSubmitQuiz.classList.remove('hidden');
+
+            mainScrollArea.scrollTop = 0;
+        }
+
+        // Helper to destroy charts
+        function destroyAllCharts() {
+            Chart.helpers.each(Chart.instances, function(instance){
+                instance.destroy();
+            });
+        }
+
+        // --- INTERACTIVE VISUAL GENERATORS ---
+        function renderVisual(type) {
+            visualContainer.innerHTML = ''; 
+            
+            switch(type) {
+                case 'intro-flow':
+                    visualContainer.innerHTML = `
+                        <div class="flex flex-col md:flex-row items-center justify-center w-full gap-4 relative">
+                            <div class="interactive-node bg-red-100 border-2 border-red-300 p-6 rounded-xl w-64 text-center z-10" onclick="alert('Macroeconomic Need: Stabilize the Currency Peg during hyperinflation.')">
+                                <i class="fas fa-exclamation-triangle text-3xl text-red-500 mb-2"></i>
+                                <h4 class="font-bold text-red-800">Identify Need</h4>
+                                <p class="text-xs text-red-600 mt-2">Click to view Central Bank Example</p>
+                            </div>
+                            <div class="text-slate-400 text-3xl z-0 rotate-90 md:rotate-0"><i class="fas fa-arrow-right"></i></div>
+                            <div class="interactive-node bg-blue-100 border-2 border-blue-300 p-6 rounded-xl w-64 text-center z-10" onclick="alert('Determine Solution: Build an automated FX intervention platform using BDL-RTGS data.')">
+                                <i class="fas fa-cogs text-3xl text-blue-500 mb-2"></i>
+                                <h4 class="font-bold text-blue-800">Determine Solution</h4>
+                                <p class="text-xs text-blue-600 mt-2">Click to view Central Bank Example</p>
+                            </div>
+                            <div class="text-slate-400 text-3xl z-0 rotate-90 md:rotate-0"><i class="fas fa-arrow-right"></i></div>
+                            <div class="interactive-node bg-green-100 border-2 border-green-300 p-6 rounded-xl w-64 text-center z-10" onclick="alert('Deliver Value: Restore market confidence, stabilize exchange rates, and lower sovereign risk.')">
+                                <i class="fas fa-chart-line text-3xl text-green-500 mb-2"></i>
+                                <h4 class="font-bold text-green-800">Deliver Value</h4>
+                                <p class="text-xs text-green-600 mt-2">Click to view Central Bank Example</p>
+                            </div>
+                        </div>
+                        <p class="text-sm text-slate-500 mt-8 text-center italic">Interactive Flow: Click the nodes to explore the business analysis progression in a central banking context.</p>
+                    `;
+                    break;
+
+                case 'baccm-interactive':
+                    visualContainer.innerHTML = `
+                        <div class="flex flex-col items-center w-full">
+                            <div class="hex-grid mb-8">
+                                <div class="hex-item" onmouseover="updateBaccmDetails('Change', 'The act of transformation. Example: Deploying new commercial bank reserve requirements.')">Change</div>
+                                <div class="hex-item" onmouseover="updateBaccmDetails('Need', 'A problem or opportunity. Example: Severe liquidity shortage in the domestic banking sector.')">Need</div>
+                                <div class="hex-item" onmouseover="updateBaccmDetails('Solution', 'A specific way of satisfying the need. Example: A newly established short-term sovereign lending facility.')">Solution</div>
+                                <div class="hex-item" onmouseover="updateBaccmDetails('Value', 'The worth to stakeholders. Example: Prevention of retail bank runs; macroeconomic stabilization.')">Value</div>
+                                <div class="hex-item" onmouseover="updateBaccmDetails('Stakeholder', 'People with a relationship to the change. Example: Ministry of Finance, Bank Executives, Citizens.')">Stakeholder</div>
+                                <div class="hex-item" onmouseover="updateBaccmDetails('Context', 'The environment influencing the change. Example: Lebanese regulatory frameworks, current inflation rates, sovereign yield curve.')">Context</div>
+                            </div>
+                            <div id="baccm-details" class="w-full max-w-2xl bg-blue-50 border border-blue-200 p-6 rounded-lg min-h-[120px] transition-all">
+                                <h4 class="font-bold text-blue-900 mb-2"><i class="fas fa-info-circle mr-2"></i>Hover over a concept</h4>
+                                <p class="text-blue-800 text-sm">Explore how the six core concepts apply to a Central Bank Liquidity Crisis scenario.</p>
+                            </div>
+                        </div>
+                    `;
+                    window.updateBaccmDetails = (title, text) => {
+                        document.getElementById('baccm-details').innerHTML = `<h4 class="font-bold text-blue-900 mb-2"><i class="fas fa-check-circle mr-2"></i>${title}</h4><p class="text-blue-800 text-sm">${text}</p>`;
+                    };
+                    break;
+
+                case 'power-interest-grid':
+                    visualContainer.innerHTML = `
+                        <div class="flex flex-col items-center w-full max-w-2xl">
+                            <h4 class="font-bold text-slate-700 mb-4">Stakeholder Matrix: CBDC Implementation</h4>
+                            <div class="power-grid-container w-full h-80 rounded-lg shadow-inner border border-slate-300 overflow-hidden relative">
+                                <div class="grid-axis w-full h-px top-1/2"></div>
+                                <div class="grid-axis h-full w-px left-1/2"></div>
+                                <span class="absolute top-2 left-1/2 ml-2 text-xs font-bold text-slate-500">High Power</span>
+                                <span class="absolute bottom-2 left-1/2 ml-2 text-xs font-bold text-slate-500">Low Power</span>
+                                <span class="absolute top-1/2 right-2 -mt-4 text-xs font-bold text-slate-500">High Interest</span>
+                                <span class="absolute top-1/2 left-2 -mt-4 text-xs font-bold text-slate-500">Low Interest</span>
+                                
+                                <!-- Nodes -->
+                                <div class="absolute top-[15%] right-[15%] bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-md cursor-pointer hover:scale-110 transition-transform" title="Manage Closely">Central Bank Governor</div>
+                                <div class="absolute top-[25%] right-[30%] bg-red-400 text-white text-xs font-bold px-3 py-1 rounded-full shadow-md cursor-pointer hover:scale-110 transition-transform" title="Manage Closely">Min. of Finance</div>
+                                
+                                <div class="absolute bottom-[20%] right-[10%] bg-blue-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-md cursor-pointer hover:scale-110 transition-transform" title="Keep Informed">Retail Tech Providers</div>
+                                <div class="absolute bottom-[40%] right-[40%] bg-blue-400 text-white text-xs font-bold px-3 py-1 rounded-full shadow-md cursor-pointer hover:scale-110 transition-transform" title="Keep Informed">Commercial Bank PMs</div>
+                                
+                                <div class="absolute top-[20%] left-[20%] bg-amber-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-md cursor-pointer hover:scale-110 transition-transform" title="Keep Satisfied">Intl. Regulators (IMF)</div>
+                                
+                                <div class="absolute bottom-[30%] left-[30%] bg-slate-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-md cursor-pointer hover:scale-110 transition-transform" title="Monitor">General Public</div>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-4 text-center">Interactive mapping of stakeholders for engagement planning based on influence over central banking policy vs. interest in outcomes.</p>
+                        </div>
+                    `;
+                    break;
+
+                case 'elicitation-simulator':
+                    visualContainer.innerHTML = `
+                        <div class="w-full max-w-3xl flex flex-col md:flex-row gap-6">
+                            <div class="flex flex-col gap-2 w-full md:w-1/3">
+                                <button onclick="updateElicitation('doc')" class="px-4 py-3 bg-white border border-slate-300 rounded hover:bg-blue-50 hover:border-blue-300 text-left font-semibold text-slate-700 transition-colors shadow-sm focus:bg-blue-900 focus:text-white">Document Analysis</button>
+                                <button onclick="updateElicitation('interview')" class="px-4 py-3 bg-white border border-slate-300 rounded hover:bg-blue-50 hover:border-blue-300 text-left font-semibold text-slate-700 transition-colors shadow-sm focus:bg-blue-900 focus:text-white">Executive Interviews</button>
+                                <button onclick="updateElicitation('workshop')" class="px-4 py-3 bg-white border border-slate-300 rounded hover:bg-blue-50 hover:border-blue-300 text-left font-semibold text-slate-700 transition-colors shadow-sm focus:bg-blue-900 focus:text-white">Facilitated Workshops</button>
+                            </div>
+                            <div id="elicitation-content" class="w-full md:w-2/3 bg-white border border-slate-200 rounded-lg p-6 shadow-inner min-h-[200px]">
+                                <div class="flex items-center justify-center h-full text-slate-400 font-medium">
+                                    Select an elicitation technique to see central bank application.
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    window.updateElicitation = (type) => {
+                        const content = document.getElementById('elicitation-content');
+                        if(type === 'doc') {
+                            content.innerHTML = `<h4 class="font-bold text-xl text-blue-900 mb-3"><i class="fas fa-file-invoice mr-2"></i>Document Analysis</h4><p class="text-slate-700 mb-2"><strong>Context:</strong> Basel III Liquidity Coverage Ratio (LCR) implementation.</p><p class="text-slate-600 text-sm"><strong>Action:</strong> Reviewing old central bank circulars, international <strong>Basel text</strong>, and bank reporting templates to find implicit rules.</p>`;
+                        } else if(type === 'interview') {
+                            content.innerHTML = `<h4 class="font-bold text-xl text-blue-900 mb-3"><i class="fas fa-user-tie mr-2"></i>Executive Interviews</h4><p class="text-slate-700 mb-2"><strong>Context:</strong> Shifting monetary policy targets.</p><p class="text-slate-600 text-sm"><strong>Action:</strong> 1-on-1 sessions with the Governor to learn <strong>strategic goals</strong>, risk tolerances, and political limits for FX intervention.</p>`;
+                        } else {
+                            content.innerHTML = `<h4 class="font-bold text-xl text-blue-900 mb-3"><i class="fas fa-users mr-2"></i>Facilitated Workshops</h4><p class="text-slate-700 mb-2"><strong>Context:</strong> Upgrading the BDL-RTGS payment system.</p><p class="text-slate-600 text-sm"><strong>Action:</strong> Gathering operations managers from the top 5 commercial banks to map out current pain points in daily settlement clearing.</p>`;
+                        }
+                    };
+                    break;
+
+                case 'traceability-matrix':
+                    visualContainer.innerHTML = `
+                        <div class="w-full overflow-x-auto">
+                            <table class="w-full text-left border-collapse bg-white rounded-lg overflow-hidden shadow-sm">
+                                <thead>
+                                    <tr class="bg-blue-900 text-white text-sm">
+                                        <th class="p-3 border-b border-blue-800">Business Objective (Policy)</th>
+                                        <th class="p-3 border-b border-blue-800">Stakeholder Requirement</th>
+                                        <th class="p-3 border-b border-blue-800">Solution Requirement (IT)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="text-sm">
+                                    <tr class="trace-row cursor-pointer transition-colors border-b border-slate-200" onclick="alert('Trace Complete: Ensures compliance with FATF guidelines.')">
+                                        <td class="p-3 text-slate-800 font-semibold bg-blue-50/50">Comply with intl AML Treaties</td>
+                                        <td class="p-3 text-slate-600">Compliance Dept needs report of transfers > $10k</td>
+                                        <td class="p-3 text-slate-600 font-mono text-xs">DB_Query: SELECT * FROM Tx WHERE amt > 10000</td>
+                                    </tr>
+                                    <tr class="trace-row cursor-pointer transition-colors border-b border-slate-200" onclick="alert('Trace Complete: Defends domestic currency peg.')">
+                                        <td class="p-3 text-slate-800 font-semibold bg-blue-50/50">Defend FX Peg Stability</td>
+                                        <td class="p-3 text-slate-600">Treasury needs real-time aggregate USD outflow data</td>
+                                        <td class="p-3 text-slate-600 font-mono text-xs">API_Endpoint: /api/v1/fx/outflow/aggregate/live</td>
+                                    </tr>
+                                    <tr class="trace-row cursor-pointer transition-colors" onclick="alert('Trace Complete: Mitigates counterparty systemic risk.')">
+                                        <td class="p-3 text-slate-800 font-semibold bg-blue-50/50">Mitigate Systemic Credit Risk</td>
+                                        <td class="p-3 text-slate-600">Risk Comm. requires daily capital adequacy ratios</td>
+                                        <td class="p-3 text-slate-600 font-mono text-xs">Batch_Job: calc_basel_ratio() at 23:59 daily</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <p class="text-xs text-slate-500 mt-4 text-center">Interactive Traceability Matrix: Click a row to trace the technical specification back to its macroeconomic policy justification.</p>
+                        </div>
+                    `;
+                    break;
+
+                case 'strategy-simulator':
+                    visualContainer.innerHTML = `
+                        <div class="w-full max-w-2xl flex flex-col items-center">
+                            <div class="w-full flex justify-between mb-4">
+                                <button id="btn-sim-status-quo" class="px-4 py-2 bg-slate-200 text-slate-700 font-semibold rounded hover:bg-slate-300 text-sm">Simulate: Status Quo</button>
+                                <button id="btn-sim-intervention" class="px-4 py-2 bg-blue-600 text-white font-semibold rounded hover:bg-blue-700 shadow text-sm">Simulate: Policy Intervention</button>
+                            </div>
+                            <canvas id="strategyCanvas" width="500" height="250"></canvas>
+                        </div>
+                    `;
+                    
+                    const ctxStrat = document.getElementById('strategyCanvas').getContext('2d');
+                    let stratChart = new Chart(ctxStrat, {
+                        type: 'line',
+                        data: {
+                            labels: ['Current State (Q1)', 'Transition (Q2)', 'Transition (Q3)', 'Future State (Q4)'],
+                            datasets: [
+                                { label: 'Systemic Risk Index', data: [85, 90, 95, 100], borderColor: '#ef4444', backgroundColor: 'rgba(239, 68, 68, 0.1)', fill: true, tension: 0.3 },
+                                { label: 'Market Confidence', data: [30, 25, 20, 15], borderColor: '#94a3b8', borderDash: [5, 5], tension: 0.3 }
+                            ]
+                        },
+                        options: { responsive: true, plugins: { legend: { position: 'bottom' } }, scales: { y: { min: 0, max: 100 } } }
+                    });
+
+                    document.getElementById('btn-sim-status-quo').onclick = () => {
+                        stratChart.data.datasets[0].data = [85, 90, 95, 100]; // Risk goes up
+                        stratChart.data.datasets[1].data = [30, 25, 20, 15];  // Confidence goes down
+                        stratChart.update();
+                    };
+                    document.getElementById('btn-sim-intervention').onclick = () => {
+                        stratChart.data.datasets[0].data = [85, 60, 40, 20]; // Risk drops due to intervention
+                        stratChart.data.datasets[1].data = [30, 50, 75, 90];  // Confidence rises
+                        stratChart.update();
+                    };
+                    break;
+
+                case 'data-flow-interactive':
+                    visualContainer.innerHTML = `
+                        <div class="w-full flex items-center justify-center py-8">
+                            <div class="flex items-center space-x-2">
+                                <div class="w-24 h-24 rounded-full bg-slate-200 border-4 border-slate-300 flex items-center justify-center text-center text-xs font-bold text-slate-600 interactive-node">Retail Banks<br>(Data Source)</div>
+                                <div class="text-blue-500 relative flex flex-col items-center">
+                                    <span class="text-[10px] font-bold absolute -top-4 whitespace-nowrap">API JSON Payload</span>
+                                    <i class="fas fa-long-arrow-alt-right text-3xl"></i>
+                                </div>
+                                <div class="w-32 h-32 bg-blue-900 rounded-lg border-4 border-blue-400 flex flex-col items-center justify-center text-center text-white interactive-node shadow-lg" onclick="alert('Business Rule: IF Open_FX_Position > 5% Tier 1 Capital THEN Trigger Alert')">
+                                    <i class="fas fa-microchip text-2xl mb-1"></i>
+                                    <span class="text-sm font-bold">Central Risk Engine</span>
+                                    <span class="text-[10px] text-blue-200 mt-1">Click to view logic</span>
+                                </div>
+                                <div class="text-red-500 relative flex flex-col items-center">
+                                    <span class="text-[10px] font-bold absolute -top-4 whitespace-nowrap">Alert Stream</span>
+                                    <i class="fas fa-long-arrow-alt-right text-3xl"></i>
+                                </div>
+                                <div class="w-24 h-24 rounded-full bg-red-100 border-4 border-red-300 flex items-center justify-center text-center text-xs font-bold text-red-800 interactive-node">Gov. Dashboard<br>(Data Target)</div>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-2 text-center">Interactive Data Flow Diagram: Click the processing node to view the encoded financial business rule.</p>
+                    `;
+                    break;
+
+                case 'evaluation-optimization':
+                    visualContainer.innerHTML = `
+                        <div class="w-full max-w-2xl flex flex-col items-center space-y-6">
+                            <canvas id="evalCanvas" width="500" height="200"></canvas>
+                            <div class="w-full bg-white p-4 rounded-lg border border-slate-200 shadow-sm flex items-center space-x-4">
+                                <label class="text-sm font-bold text-slate-700 whitespace-nowrap">Algorithm Threshold:</label>
+                                <input type="range" id="algo-slider" min="1" max="100" value="50" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer">
+                                <span id="algo-val" class="font-mono font-bold text-blue-600 w-12 text-right">50%</span>
+                            </div>
+                        </div>
+                    `;
+                    
+                    const ctxEval = document.getElementById('evalCanvas').getContext('2d');
+                    let evalChart = new Chart(ctxEval, {
+                        type: 'bar',
+                        data: {
+                            labels: ['True Positive AML Alerts', 'False Positive Disruptions', 'Processing Speed'],
+                            datasets: [{ label: 'System Performance Metrics', data: [70, 50, 80], backgroundColor: ['#22c55e', '#ef4444', '#3b82f6'] }]
+                        },
+                        options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { min: 0, max: 100 } } }
+                    });
+
+                    document.getElementById('algo-slider').addEventListener('input', function(e) {
+                        const val = parseInt(e.target.value);
+                        document.getElementById('algo-val').textContent = val + '%';
+                        
+                        // Simulation logic: higher threshold = fewer false positives, but also fewer true positives. Speed increases.
+                        const truePositives = Math.max(10, 100 - (val * 0.6));
+                        const falsePositives = Math.max(5, 100 - val);
+                        const speed = Math.min(100, 40 + (val * 0.6));
+
+                        evalChart.data.datasets[0].data = [truePositives, falsePositives, speed];
+                        evalChart.update();
+                    });
+                    break;
+
+                case 'competency-radar-animated':
+                    visualContainer.innerHTML = `<canvas id="radarCanvas" width="400" height="300"></canvas>`;
+                    const ctxRadar = document.getElementById('radarCanvas').getContext('2d');
+                    new Chart(ctxRadar, {
+                        type: 'radar',
+                        data: {
+                            labels: ['Business/Finance Acumen', 'Analytical Thinking', 'Systems Thinking', 'Interaction/Negotiation', 'Communication', 'Tools & Tech'],
+                            datasets: [
+                                {
+                                    label: 'Standard IT Analyst',
+                                    data: [40, 70, 60, 50, 60, 90],
+                                    backgroundColor: 'rgba(148, 163, 184, 0.2)',
+                                    borderColor: '#94a3b8',
+                                    pointBackgroundColor: '#94a3b8'
+                                },
+                                {
+                                    label: 'Central Bank Analyst (CFA Level 2)',
+                                    data: [100, 95, 90, 85, 80, 70],
+                                    backgroundColor: 'rgba(30, 58, 138, 0.4)',
+                                    borderColor: '#1e3a8a',
+                                    pointBackgroundColor: '#1e3a8a',
+                                    fill: true
+                                }
+                            ]
+                        },
+                        options: { responsive: true, maintainAspectRatio: false, elements: { line: { borderWidth: 3 } } }
+                    });
+                    break;
+
+                case 'techniques-decision-tree':
+                    visualContainer.innerHTML = `
+                        <div class="w-full max-w-2xl bg-slate-800 rounded-xl p-6 text-white shadow-xl font-mono text-sm relative overflow-hidden">
+                            <h4 class="text-amber-400 mb-4 font-bold border-b border-slate-600 pb-2"><i class="fas fa-code-branch mr-2"></i>Financial Decision Modeling (Technique)</h4>
+                            
+                            <div class="pl-4 border-l-2 border-slate-600 space-y-3">
+                                <div class="relative">
+                                    <span class="absolute -left-5 top-1 w-4 h-px bg-slate-600"></span>
+                                    <span class="bg-blue-600 px-2 py-1 rounded cursor-pointer hover:bg-blue-500 transition-colors" onclick="toggleTree('node-build')">Evaluate Platform Acquisition</span>
+                                </div>
+                                
+                                <div id="node-build" class="pl-8 border-l-2 border-slate-600 space-y-3 relative">
+                                    <span class="absolute -left-5 top-1 w-4 h-px bg-slate-600"></span>
+                                    
+                                    <!-- Option 1 -->
+                                    <div class="relative">
+                                        <span class="absolute -left-5 top-1 w-4 h-px bg-slate-600"></span>
+                                        <span class="bg-slate-700 px-2 py-1 rounded">Option A: Build In-House</span>
+                                        <div class="pl-6 mt-2 text-slate-400 space-y-1">
+                                            <div>Est. Cost: $2.5M</div>
+                                            <div>Prob. of Success: 60%</div>
+                                            <div class="text-green-400">Exp. NPV: +$0.8M</div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Option 2 -->
+                                    <div class="relative mt-4">
+                                        <span class="absolute -left-5 top-1 w-4 h-px bg-slate-600"></span>
+                                        <span class="bg-slate-700 px-2 py-1 rounded text-white">Option B: Buy COTS Solution</span>
+                                        <div class="pl-6 mt-2 text-slate-400 space-y-1">
+                                            <div>Licensing Cost: $1.2M</div>
+                                            <div>Prob. of Success: 90%</div>
+                                            <div class="text-green-400 font-bold">Exp. NPV: +$3.1M <i class="fas fa-check-circle ml-1"></i></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="mt-6 text-xs text-slate-400 italic">Example of combining 'Decision Modeling' and 'Financial Analysis' techniques to justify vendor procurement.</p>
+                        </div>
+                    `;
+                    window.toggleTree = (id) => {
+                        const el = document.getElementById(id);
+                        el.style.display = el.style.display === 'none' ? 'block' : 'none';
+                    };
+                    break;
+
+                case 'bi-dashboard-sim':
+                    visualContainer.innerHTML = `
+                        <div class="w-full bg-slate-900 rounded-xl p-6 shadow-2xl">
+                            <h4 class="text-slate-200 font-bold mb-6 border-b border-slate-700 pb-2"><i class="fas fa-chart-pie mr-2 text-blue-400"></i>Business Intelligence Perspective: Executive Dashboard</h4>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="bg-slate-800 p-4 rounded-lg flex flex-col items-center">
+                                    <h5 class="text-slate-400 text-xs font-bold uppercase tracking-wider mb-2">Aggregate Systemic Risk</h5>
+                                    <div class="w-32 h-32 relative">
+                                        <canvas id="gaugeCanvas"></canvas>
+                                        <div class="absolute inset-0 flex items-center justify-center font-bold text-2xl text-white">72%</div>
+                                    </div>
+                                </div>
+                                <div class="bg-slate-800 p-4 rounded-lg">
+                                    <h5 class="text-slate-400 text-xs font-bold uppercase tracking-wider mb-2">Live FX Reserves (MoM)</h5>
+                                    <canvas id="sparkCanvas" height="100"></canvas>
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-4 text-center">BI transforms raw database queries into visual narratives for the Board of Governors.</p>
+                        </div>
+                    `;
+                    
+                    const ctxGauge = document.getElementById('gaugeCanvas').getContext('2d');
+                    new Chart(ctxGauge, {
+                        type: 'doughnut',
+                        data: { datasets: [{ data: [72, 28], backgroundColor: ['#ef4444', '#1e293b'], borderWidth: 0 }] },
+                        options: { responsive: true, cutout: '80%', plugins: { tooltip: { enabled: false } } }
+                    });
+
+                    const ctxSpark = document.getElementById('sparkCanvas').getContext('2d');
+                    new Chart(ctxSpark, {
+                        type: 'line',
+                        data: {
+                            labels: ['1', '2', '3', '4', '5', '6'],
+                            datasets: [{ data: [10, 12, 11, 9, 14, 15], borderColor: '#10b981', backgroundColor: 'rgba(16, 185, 129, 0.1)', fill: true, tension: 0.4 }]
+                        },
+                        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { display: false }, y: { display: false } }, elements: { point: { radius: 0 } } }
+                    });
+                    break;
+                    
+                default:
+                    visualContainer.innerHTML = `<div class="p-8 text-slate-500">Visualization pending...</div>`;
+            }
+        }
+
+        // --- QUIZ LOGIC ---
+        function renderQuiz(questions) {
+            quizContainer.innerHTML = questions.map((q, qIndex) => `
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-200 transition-all hover:shadow-md">
+                    <p class="font-bold text-slate-800 mb-4">${qIndex + 1}. ${q.q}</p>
+                    <div class="space-y-2">
+                        ${q.options.map((opt, oIndex) => `
+                            <label class="flex items-start p-3 rounded-lg hover:bg-slate-50 cursor-pointer border border-transparent hover:border-slate-200 transition-colors">
+                                <input type="radio" name="q${qIndex}" value="${oIndex}" class="mt-1 mr-3 h-4 w-4 text-blue-600 focus:ring-blue-500" onchange="selectAnswer(${qIndex}, ${oIndex})">
+                                <span class="text-slate-700 leading-snug">${opt}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                    <div id="feedback-${qIndex}" class="mt-4 hidden p-4 rounded-lg text-sm font-medium border"></div>
+                </div>
+            `).join('');
+        }
+
+        window.selectAnswer = function(qIndex, oIndex) {
+            selectedAnswers[qIndex] = oIndex;
+        }
+
+        function submitQuiz() {
+            const questions = babokData[currentChapterIndex].questions;
+            let score = 0;
+            
+            questions.forEach((q, qIndex) => {
+                const feedbackEl = document.getElementById(`feedback-${qIndex}`);
+                feedbackEl.classList.remove('hidden', 'bg-green-50', 'text-green-800', 'border-green-200', 'bg-red-50', 'text-red-800', 'border-red-200');
+                
+                if (selectedAnswers[qIndex] === undefined) {
+                    feedbackEl.textContent = "Please select an answer.";
+                    feedbackEl.classList.add('bg-amber-50', 'text-amber-800', 'border-amber-200');
+                    feedbackEl.classList.remove('hidden');
+                    return;
+                }
+
+                if (selectedAnswers[qIndex] === q.correct) {
+                    score++;
+                    feedbackEl.innerHTML = `<i class="fas fa-check-circle mr-2 text-green-600"></i> Correct! ${q.explanation}`;
+                    feedbackEl.classList.add('bg-green-50', 'text-green-800', 'border-green-200');
+                } else {
+                    feedbackEl.innerHTML = `<i class="fas fa-times-circle mr-2 text-red-600"></i> Incorrect. ${q.explanation}`;
+                    feedbackEl.classList.add('bg-red-50', 'text-red-800', 'border-red-200');
+                }
+                feedbackEl.classList.remove('hidden');
+            });
+
+            quizResults.classList.remove('hidden', 'bg-green-100', 'border-green-300', 'bg-amber-100', 'border-amber-300');
+            quizResults.classList.add(score === 4 ? 'bg-green-100' : 'bg-amber-100');
+            quizResults.classList.add('border');
+            quizResults.innerHTML = `<div class="text-xl font-bold ${score === 4 ? 'text-green-900' : 'text-amber-900'} text-center">You scored ${score} out of 4!</div>`;
+            if (score === 4) btnSubmitQuiz.classList.add('hidden');
+        }
+
+        // --- TEXT TO SPEECH LOGIC (Gemini API) ---
+        function setupEventListeners() {
+            btnPlay.addEventListener('click', handlePlay);
+            btnPause.addEventListener('click', handlePause);
+            btnStop.addEventListener('click', stopTTS);
+            btnSubmitQuiz.addEventListener('click', submitQuiz);
+            window.addEventListener('beforeunload', stopTTS);
+        }
+
+        function clearHighlights() {
+            const spans = document.querySelectorAll('[id^="chunk-"]');
+            spans.forEach(span => span.classList.remove('chunk-highlight'));
+        }
+
+        function highlightChunk(index) {
+            clearHighlights();
+            const span = document.getElementById(`chunk-${index}`);
+            if (span) {
+                span.classList.add('chunk-highlight');
+                span.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        function base64ToArrayBuffer(base64) {
+            const binaryString = window.atob(base64);
+            const len = binaryString.length;
+            const bytes = new Uint8Array(len);
+            for (let i = 0; i < len; i++) { bytes[i] = binaryString.charCodeAt(i); }
+            return bytes.buffer;
+        }
+
+        function writeString(view, offset, string) {
+            for (let i = 0; i < string.length; i++) { view.setUint8(offset + i, string.charCodeAt(i)); }
+        }
+
+        function pcmToWav(pcmData, sampleRate) {
+            const numChannels = 1;
+            const bitsPerSample = 16;
+            const byteRate = sampleRate * numChannels * (bitsPerSample / 8);
+            const blockAlign = numChannels * (bitsPerSample / 8);
+            const wavHeader = new ArrayBuffer(44);
+            const view = new DataView(wavHeader);
+
+            writeString(view, 0, 'RIFF');
+            view.setUint32(4, 36 + pcmData.byteLength, true);
+            writeString(view, 8, 'WAVE');
+            writeString(view, 12, 'fmt ');
+            view.setUint32(16, 16, true);
+            view.setUint16(20, 1, true); 
+            view.setUint16(22, numChannels, true);
+            view.setUint32(24, sampleRate, true);
+            view.setUint32(28, byteRate, true);
+            view.setUint16(32, blockAlign, true);
+            view.setUint16(34, bitsPerSample, true);
+            writeString(view, 36, 'data');
+            view.setUint32(40, pcmData.byteLength, true);
+
+            const wavBytes = new Uint8Array(44 + pcmData.byteLength);
+            wavBytes.set(new Uint8Array(wavHeader), 0);
+            wavBytes.set(new Uint8Array(pcmData), 44);
+
+            return wavBytes;
+        }
+
+        async function fetchGeminiTTS(text) {
+            const payload = {
+                contents: [{ parts: [{ text: text }] }],
+                generationConfig: {
+                    responseModalities: ["AUDIO"],
+                    speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: "Aoede" } } }
+                },
+                model: "gemini-2.5-flash-preview-tts"
+            };
+
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
+            const delays = [1000, 2000, 4000, 8000, 16000];
+            let lastError;
+            
+            for (let i = 0; i < 5; i++) {
+                try {
+                    const response = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+                    if (response.ok) return await response.json();
+                    lastError = new Error(`API returned ${response.status}`);
+                } catch (err) { lastError = err; }
+                if (i < 4) await new Promise(res => setTimeout(res, delays[i]));
+            }
+            throw lastError;
+        }
+
+        async function speakChunk(index) {
+            const chunks = babokData[currentChapterIndex].chunks;
+            if (index >= chunks.length) { stopTTS(); return; }
+
+            currentChunkIndex = index;
+            const myChapter = currentChapterIndex;
+            highlightChunk(index);
+            
+            // Extract plain text for TTS, removing HTML formatting like <strong>
+            const textToSpeakHtml = chunks[index];
+            const textToSpeak = textToSpeakHtml.replace(/<[^>]*>?/gm, '');
+
+            const loadingIcon = document.getElementById('tts-loading');
+            const icon = document.getElementById('tts-icon');
+            const errorMsg = document.getElementById('tts-error');
+
+            try {
+                if (loadingIcon) loadingIcon.classList.remove('hidden');
+                if (icon) icon.classList.add('hidden');
+                if (errorMsg) errorMsg.classList.add('hidden');
+
+                const result = await fetchGeminiTTS(textToSpeak);
+                
+                if (myChapter !== currentChapterIndex || currentChunkIndex !== index || !isPlaying) return;
+
+                if (loadingIcon) loadingIcon.classList.add('hidden');
+                if (icon) icon.classList.remove('hidden');
+
+                const inlineData = result.candidates?.[0]?.content?.parts?.[0]?.inlineData;
+                if (!inlineData) throw new Error("No audio data returned");
+
+                const base64Data = inlineData.data;
+                const mimeType = inlineData.mimeType;
+                const sampleRateMatch = mimeType.match(/rate=(\d+)/);
+                const sampleRate = sampleRateMatch ? parseInt(sampleRateMatch[1]) : 24000;
+
+                const pcmBuffer = base64ToArrayBuffer(base64Data);
+                const wavBytes = pcmToWav(pcmBuffer, sampleRate);
+                const wavBlob = new Blob([wavBytes], { type: 'audio/wav' });
+                const audioUrl = URL.createObjectURL(wavBlob);
+
+                if (currentAudio) { currentAudio.pause(); currentAudio.src = ''; }
+
+                currentAudio = new Audio(audioUrl);
+                currentAudio.onended = () => { if (isPlaying && !isPaused) { speakChunk(index + 1); } };
+                currentAudio.onerror = (e) => {
+                    console.error("Audio playback error", e);
+                    if (errorMsg) { errorMsg.textContent = "Playback failed."; errorMsg.classList.remove('hidden'); }
+                    stopTTS();
+                };
+
+                if (isPlaying && !isPaused) { currentAudio.play(); }
+
+            } catch (err) {
+                console.error("TTS generation error:", err);
+                if (myChapter !== currentChapterIndex || currentChunkIndex !== index) return;
+                
+                if (loadingIcon) loadingIcon.classList.add('hidden');
+                if (icon) icon.classList.remove('hidden');
+                if (errorMsg) { errorMsg.textContent = "Audio temporarily unavailable."; errorMsg.classList.remove('hidden'); }
+                stopTTS();
+            }
+        }
+
+        function handlePlay() {
+            if (isPaused) {
+                if (currentAudio) currentAudio.play();
+                isPaused = false;
+                togglePlayPauseUI(true);
+                return;
+            }
+            if (isPlaying) return;
+            isPlaying = true;
+            isPaused = false;
+            togglePlayPauseUI(true);
+            speakChunk(currentChunkIndex);
+        }
+
+        function handlePause() {
+            if (isPlaying && !isPaused) {
+                if (currentAudio) currentAudio.pause();
+                isPaused = true;
+                togglePlayPauseUI(false);
+            }
+        }
+
+        function stopTTS() {
+            if (currentAudio) { currentAudio.pause(); currentAudio.src = ''; currentAudio = null; }
+            isPlaying = false;
+            isPaused = false;
+            currentChunkIndex = 0;
+            clearHighlights();
+            togglePlayPauseUI(false);
+
+            const loadingIcon = document.getElementById('tts-loading');
+            const icon = document.getElementById('tts-icon');
+            if (loadingIcon) loadingIcon.classList.add('hidden');
+            if (icon) icon.classList.remove('hidden');
+        }
+
+        function togglePlayPauseUI(playing) {
+            if (playing) {
+                btnPlay.classList.add('hidden');
+                btnPause.classList.remove('hidden');
+            } else {
+                btnPlay.classList.remove('hidden');
+                btnPause.classList.add('hidden');
+            }
+        }
+
+        window.onload = init;
+    </script>
+</body>
+</html>
